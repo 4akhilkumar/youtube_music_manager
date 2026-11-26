@@ -7,6 +7,7 @@ import re
 import shutil
 import sqlite3
 import sys
+import threading
 
 import requests
 import yt_dlp
@@ -34,6 +35,12 @@ MAX_IMAGE_BYTES = 8 * 1024 * 1024
 # while the two that got through took ~60. Two still overlaps the network wait
 # with the tagging/hashing tail without bursting.
 MAX_WORKERS = 2
+# Parallel cover-art fetches (image CDNs, not YouTube).
+IMAGE_WORKERS = 8
+
+# Cover bytes per URL for this run; see download_image().
+_image_cache = {}
+_image_cache_lock = threading.Lock()
 
 # Statuses that should be picked up on the next run.
 RETRY_STATUSES = ("pending", "failed")
@@ -121,6 +128,30 @@ def reset_stranded_tracks():
             conn.commit()
     return [row[1] for row in stranded]
 
+def requeue_missing_downloads():
+    """Requeues 'downloaded' songs whose audio is no longer on disk.
+
+    The retry query only looks at pending/failed rows, so deleting a file by
+    hand used to leave its row claiming 'downloaded' forever. Only songs still
+    listed in the JSON are requeued: a row whose JSON entry was removed is a
+    song the user dropped, not one to fetch again.
+    """
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        wanted_links = {s.get("youtube_link") for s in json.load(f)}
+
+    requeued = []
+    for track in get_tracks_by_status(["downloaded"]):
+        if track["youtube_link"] not in wanted_links:
+            continue
+        _, candidates = candidate_paths(track)
+        if any(verify_audio_file(path)[0] for path in candidates):
+            continue
+        update_track_record(track["id"], "pending")
+        log_activity(track["id"], "REQUEUED_MISSING_FILE",
+                     f"No usable audio at {track['file_path']}; queued for download.")
+        requeued.append(track["title"])
+    return requeued
+
 def parse_year(value):
     """A four-digit year as an int, or None when missing or not a year."""
     try:
@@ -128,6 +159,34 @@ def parse_year(value):
     except (TypeError, ValueError):
         return None
     return year if 1000 <= year <= 9999 else None
+
+def relink_existing_row(cursor, title, album, new_link, json_links):
+    """Moves a changed youtube_link onto the song's existing row.
+
+    A JSON entry whose link is not in the database is either a new song or an
+    existing song whose link was edited. It is the latter when exactly one row
+    has the same title + album and its own link has gone from the JSON. Without
+    this, an edited link inserted a second row for the same file. Returns the
+    updated row, or None when it really is a new song.
+    """
+    cursor.execute("""
+        SELECT id, youtube_link FROM tracks WHERE title = ? AND album = ?
+    """, (title, album))
+    orphans = [row for row in cursor.fetchall() if row["youtube_link"] not in json_links]
+    if len(orphans) != 1:
+        return None
+
+    row_id, old_link = orphans[0]["id"], orphans[0]["youtube_link"]
+    cursor.execute("UPDATE tracks SET youtube_link = ? WHERE id = ?", (new_link, row_id))
+    cursor.execute("""
+        INSERT INTO activity_log (track_id, action, details)
+        VALUES (?, 'LINK_UPDATED', ?)
+    """, (row_id, f"{old_link} -> {new_link} (audio on disk kept)"))
+    cursor.execute("""
+        SELECT id, title, artist, album, image_url, year, status
+        FROM tracks WHERE id = ?
+    """, (row_id,))
+    return cursor.fetchone()
 
 def sync_json_to_db():
     """Reads the JSON file, inserting new tracks and refreshing changed metadata."""
@@ -141,6 +200,8 @@ def sync_json_to_db():
     inserted_count = 0
     updated_count = 0
     retag_count = 0
+    relinked = []
+    json_links = {track.get("youtube_link") for track in songs}
 
     with get_conn() as conn:
         conn.row_factory = sqlite3.Row
@@ -161,6 +222,11 @@ def sync_json_to_db():
                 FROM tracks WHERE youtube_link = ?
             """, (youtube_link,))
             existing = cursor.fetchone()
+
+            if not existing:
+                existing = relink_existing_row(cursor, title, album, youtube_link, json_links)
+                if existing:
+                    relinked.append(title)
 
             if not existing:
                 cursor.execute("""
@@ -213,6 +279,9 @@ def sync_json_to_db():
 
         conn.commit()
 
+    if relinked:
+        print(f"Moved {len(relinked)} changed YouTube link(s) onto the existing song "
+              f"(audio on disk kept): {', '.join(relinked)}")
     if inserted_count:
         print(f"Added {inserted_count} new tracks to the database.")
     if updated_count:
@@ -341,9 +410,39 @@ def move_into_place(source, destination):
     return destination
 
 def download_image(url):
-    """Downloads the album cover image, rejecting anything that is not usable art."""
+    """Returns usable cover bytes for url, downloading each URL at most once per run.
+
+    Songs from one album share a cover URL, so without the cache the same image
+    was fetched once per song - and the network fetch is nearly all of the
+    time a cover update takes. Only successes are cached, so a failed URL is
+    retried for the next song that needs it.
+    """
     if not url:
         return None
+    with _image_cache_lock:
+        if url in _image_cache:
+            return _image_cache[url]
+    content = _fetch_image(url)
+    if content:
+        with _image_cache_lock:
+            _image_cache[url] = content
+    return content
+
+def prefetch_images(urls):
+    """Downloads the distinct cover URLs in parallel to fill the cache.
+
+    These requests go to image CDNs, not YouTube, so they can run well above
+    MAX_WORKERS without tripping the rate limit that applies to audio.
+    """
+    pending = sorted({u for u in urls if u} - set(_image_cache))
+    if not pending:
+        return
+    print(f"🖼️  Fetching {len(pending)} cover image(s)...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=IMAGE_WORKERS) as executor:
+        list(executor.map(download_image, pending))
+
+def _fetch_image(url):
+    """Downloads the album cover image, rejecting anything that is not usable art."""
     try:
         response = requests.get(url, timeout=10)
         if response.status_code != 200:
@@ -718,8 +817,15 @@ def main():
 
     sync_json_to_db()
 
+    missing = requeue_missing_downloads()
+    if missing:
+        print(f"Requeued {len(missing)} downloaded track(s) whose file is gone: {', '.join(missing)}")
+
     retag_tracks = get_tracks_by_status(["needs_retag"])
     if retag_tracks:
+        # Only rows without usable cached art go to the network.
+        prefetch_images(t["image_url"] for t in retag_tracks
+                        if not (t.get("image_blob") and detect_image_format(t["image_blob"])))
         run_pool(retag_tracks, retag_song, "Refiling tracks whose metadata changed")
 
     tracks_to_process = get_tracks_by_status(RETRY_STATUSES)

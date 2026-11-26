@@ -1,11 +1,11 @@
 Songs/
 venv/
 
-# downloads.db is tracked deliberately, at the owner's request.
-#
-# It is ~87 MB, of which ~85 MB is cover-art blobs that refetch from image_url.
-# Git stores binaries whole, so every commit that touches it adds another full
-# copy. Commit it sparingly, not on every run. GitHub rejects files over 100 MB.
+# downloads.db is not tracked: it grew past GitHub's 100 MB file limit (~180 MB,
+# mostly cached cover art). It can be rebuilt from songs_meta_data.json and Songs/
+# (README 4.10). Earlier versions remain in the git history.
+downloads.db
+downloads.db.*.bak
 
 # Sidecars are transient and must never be committed: a WAL committed alongside
 # a checkpointed database would be inconsistent with it.

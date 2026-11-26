@@ -37,6 +37,7 @@ from youtube_music_manager import (
     download_image,
     init_db,
     parse_year,
+    prefetch_images,
     verify_audio_file,
 )
 
@@ -234,6 +235,8 @@ def main():
     if not work:
         print("\nNothing to do.\n")
         return
+
+    prefetch_images(p["song"]["image_url"] for p in work if "image_url" in p["changes"])
 
     done = failed = 0
     with get_conn() as conn:

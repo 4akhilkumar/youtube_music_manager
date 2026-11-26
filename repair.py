@@ -104,6 +104,7 @@ def _plan(conn, json_meta, library_index):
             "image_url": track["image_url"],
             "image_blob": blob,
             "old_status": track["status"],
+            "in_json": bool(source),
             "old_path": row["file_path"],
             "found": found,
             "canonical": canonical_path,
@@ -115,6 +116,24 @@ def _plan(conn, json_meta, library_index):
             "path_stale": bool(found) and store_path(found) != row["file_path"],
         })
     return plans
+
+def _needs_requeue(plan):
+    """A row with no audio that the downloader would otherwise never retry.
+
+    The downloader only picks up pending/failed rows. A 'downloaded' or
+    'needs_retag' row whose file was deleted would sit there forever, so it is
+    requeued - unless its JSON entry is gone, meaning the song was dropped.
+    """
+    if plan["found"] or plan["old_status"] in ("pending", "failed"):
+        return False
+    return plan["old_status"] == "processing" or plan["in_json"]
+
+def _missing_action(plan):
+    if plan["old_status"] in ("pending", "failed"):
+        return "already queued for download"
+    if _needs_requeue(plan):
+        return "will be requeued for download"
+    return "not in JSON, left as is"
 
 def _report(plans, apply_changes, fetch_art):
     located = [p for p in plans if p["found"]]
@@ -164,9 +183,9 @@ def _report(plans, apply_changes, fetch_art):
             print(f"  id={p['id']} {p['title']} ({p['album']}) magic={fmt!r}")
 
     if missing:
-        print("\n-- No audio found (left for the downloader to fetch) --")
+        print("\n-- No audio found --")
         for p in missing:
-            print(f"  [{p['old_status']}] {p['title']} ({p['album']})")
+            print(f"  [{p['old_status']}] {p['title']} ({p['album']})  -> {_missing_action(p)}")
 
     if path_fixes:
         sample = path_fixes[0]
@@ -189,10 +208,15 @@ def _apply(plans, fetch_art):
         add_metadata,
         calculate_file_hash,
         download_image,
+        prefetch_images,
         verify_audio_file,
     )
 
     moved = retagged = promoted = repathed = art_fixed = requeued = 0
+
+    if fetch_art:
+        prefetch_images(p["image_url"] for p in plans
+                        if p["found"] and (p["cover_invalid"] or p["cover_missing"]))
 
     with get_conn() as conn:
         cursor = conn.cursor()
@@ -202,9 +226,9 @@ def _apply(plans, fetch_art):
             if not plan["found"]:
                 # Nothing on disk. Anything stuck mid-flight goes back in the
                 # queue so the downloader will retry it.
-                if plan["old_status"] == "processing":
+                if _needs_requeue(plan):
                     cursor.execute("UPDATE tracks SET status = 'pending' WHERE id = ?", (track_id,))
-                    _log(cursor, track_id, "REPAIR_REQUEUED", "Stranded in processing, no file on disk.")
+                    _log(cursor, track_id, "REPAIR_REQUEUED", f"Was {plan['old_status']}, no file on disk.")
                     requeued += 1
                 if plan["metadata_changes"]:
                     _write_metadata(cursor, track_id, plan["metadata_changes"])

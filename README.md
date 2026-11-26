@@ -62,9 +62,10 @@ There are **three scripts**. You will almost always use the first two.
 |---|---|---|
 | Added new songs to the JSON | `venv/bin/python youtube_music_manager.py` | [4.1](#41-add-new-songs) |
 | Corrected a title / artist / album / year / cover in the JSON | `venv/bin/python apply_metadata.py` then `--apply` | [4.2](#42-correct-metadata-title-artist-album-year-cover) |
-| Changed a song's `youtube_link` | `venv/bin/python apply_metadata.py` then `--apply` | [4.3](#43-change-a-songs-youtube-link) |
+| Changed a song's `youtube_link` | `venv/bin/python apply_metadata.py` then `--apply` (or the plain command) | [4.3](#43-change-a-songs-youtube-link) |
 | Want the audio from a new link | requeue + `youtube_music_manager.py` | [4.4](#44-re-download-a-song-from-a-new-link) |
 | Removed a song from your library | small snippet | [4.5](#45-remove-a-song) |
+| Deleted songs' files and want them downloaded again | `venv/bin/python youtube_music_manager.py` | [4.11](#411-re-download-songs-you-deleted-from-disk) |
 | Moved/renamed files or the project folder, or restored `Songs/` | `venv/bin/python youtube_music_manager.py --repair` then `--apply` | [4.6](#46-files-were-moved-renamed-or-restored) |
 | Changed a file's tags in another app and want them back | `venv/bin/python apply_metadata.py --apply` | [4.7](#47-tags-were-changed-by-another-app) |
 | Just want to check everything is in sync | `venv/bin/python apply_metadata.py` | [4.8](#48-check-that-everything-is-in-sync) |
@@ -198,8 +199,8 @@ you are happy.
 
 ### 4.3 Change a song's YouTube link
 
-Edit the `youtube_link` in the JSON, then **use `apply_metadata.py`, not the
-plain command**:
+Edit the `youtube_link` in the JSON (keep the title and album as they are), then
+preview and apply:
 
 ```bash
 venv/bin/python apply_metadata.py
@@ -213,43 +214,37 @@ The preview shows:
   Apna Bana Le (Bhediya): https://music.youtube.com/watch?v=Fn2IuyDfmOc -> https://music.youtube.com/watch?v=YALvuUpY_b0
 ```
 
-This stores the new link on the existing song. **The audio on disk is kept.**
+The plain command does the same without a preview, and prints
+`Moved 1 changed YouTube link(s) onto the existing song (audio on disk kept): Apna Bana Le`.
+
+Either way the new link is stored on the existing song. **The audio on disk is kept.**
 If you only tidied the URL, you are done. If you want the audio from the new
 link, continue with [4.4](#44-re-download-a-song-from-a-new-link).
 
-> Why not the plain command? It matches songs by link, so a changed link looks
-> like a brand-new song: it creates a duplicate entry and reuses the old file
-> instead of downloading the new one.
+> A link is moved onto the existing song when exactly one database row has the
+> same title + album and its old link is no longer in the JSON. If you change the
+> title or album in the same edit, the song is treated as new; change the link
+> first, run, then change the rest.
 
 ### 4.4 Re-download a song from a new link
 
-After [4.3](#43-change-a-songs-youtube-link), move the old file aside and queue
-the song. Set `TITLE` and `ALBUM` to the song's values:
+After [4.3](#43-change-a-songs-youtube-link), move the old file aside (keep it
+until you have heard the new one), then run the plain command:
 
 ```bash
-venv/bin/python - <<'PY'
-import os, sqlite3, common
-TITLE, ALBUM = "Apna Bana Le", "Bhediya"
-c = sqlite3.connect("downloads.db")
-row = c.execute("SELECT id, file_path FROM tracks WHERE title = ? AND album = ?", (TITLE, ALBUM)).fetchone()
-path = common.resolve_path(row[1])
-if path and os.path.exists(path):
-    os.rename(path, path + ".old")          # keep the old audio, just in case
-c.execute("UPDATE tracks SET status = 'pending', error = '' WHERE id = ?", (row[0],))
-c.execute("INSERT INTO activity_log (track_id, action, details) VALUES (?, 'REQUEUED', 'Re-download from new link')", (row[0],))
-c.commit()
-print("queued", TITLE)
-PY
+mv "Songs/Bhediya/Apna Bana Le.m4a" "Songs/Bhediya/Apna Bana Le.m4a.old"
 ```
 
 ```bash
 venv/bin/python youtube_music_manager.py
 ```
 
-Expect `🎶 Started: Apna Bana Le` and `✅ Completed: Apna Bana Le`. Listen to the
-new file; delete the `.old` file once you are happy (or rename it back to undo).
+Expect `Requeued 1 downloaded track(s) whose file is gone: Apna Bana Le`, then
+`✅ Completed: Apna Bana Le`. Delete the `.old` file once you are happy.
 
 The old file must be moved first, otherwise the run finds it on disk and reuses it.
+Deleting the files of several songs and running the plain command re-downloads
+all of them the same way ([4.11](#411-re-download-songs-you-deleted-from-disk)).
 
 ### 4.5 Remove a song
 
@@ -313,7 +308,7 @@ never downloads audio.
 | Report line | Meaning |
 |---|---|
 | Audio located on disk | Songs whose file was found and verified |
-| Audio genuinely missing | No file anywhere; these stay queued for download |
+| Audio genuinely missing | No file anywhere; songs still in the JSON are requeued for download, others are left as is |
 | file_path rewrites | Stored path was wrong; will be corrected |
 | Files to relocate | File is outside its album folder; will be moved |
 | Status promotions | Marked failed/processing but the file is fine; will be marked downloaded |
@@ -370,7 +365,25 @@ venv/bin/python youtube_music_manager.py
 
 Every song is re-created from the JSON and adopted from `Songs/` as
 `⏩ Skipped (already on disk, DB updated)` — no audio is downloaded. Cover art is
-fetched again (one request per song) and the old activity history is lost.
+fetched again (once per distinct cover) and the old activity history is lost.
+
+### 4.11 Re-download songs you deleted from disk
+
+Delete the `.m4a` files (keep the songs in the JSON) and run:
+
+```bash
+venv/bin/python youtube_music_manager.py
+```
+
+Every normal run checks that each `downloaded` song still has a usable file. Songs
+whose file is gone are requeued and downloaded again:
+
+```
+Requeued 2 downloaded track(s) whose file is gone: Mutyala Dhaarani, Endukanta Joda
+```
+
+Only songs still in the JSON are requeued. To drop a song for good, remove it from
+the JSON too ([4.5](#45-remove-a-song)).
 
 ---
 
@@ -394,9 +407,10 @@ A normal run, step by step:
 1. Creates the database or adds missing columns.
 2. Requeues songs stuck from an interrupted run.
 3. Syncs the JSON: inserts new songs, updates changed ones.
-4. Rewrites files whose metadata changed (no download).
-5. Downloads everything `pending` or `failed`.
-6. Prints a summary.
+4. Requeues `downloaded` songs (still in the JSON) whose file is gone.
+5. Rewrites files whose metadata changed (no download; covers fetched in parallel, once per URL).
+6. Downloads everything `pending` or `failed`.
+7. Prints a summary.
 
 ### `apply_metadata.py`
 
@@ -488,15 +502,16 @@ sqlite3 downloads.db "SELECT l.timestamp, l.action, l.details FROM activity_log 
 | `repair.py` | Reconciles the database with what is on disk; run via `--repair` |
 | `common.py` | Shared helpers: paths, name sanitising, DB connections, image checks |
 | `songs_meta_data.json` | What should exist (you edit it) |
-| `downloads.db` | What happened (tracked in git; ~87 MB, mostly cached cover art — commit sparingly, GitHub rejects files over 100 MB) |
+| `downloads.db` | What happened (not tracked in git: ~180 MB, mostly cached cover art, over GitHub's 100 MB limit. Back it up yourself; it can be rebuilt with [4.10](#410-rebuild-a-lost-or-broken-database)) |
 | `Songs/`, `venv/` | Your library and the Python environment (git-ignored) |
 
 ### Rules the code follows
 
 - **The JSON wins on metadata, the disk wins on existence**, and the database is
   derived from both.
-- **`youtube_link` identifies a song.** `apply_metadata.py` additionally falls
-  back to exact title + album, so a changed link is moved onto the existing row.
+- **`youtube_link` identifies a song.** Both the normal run (`relink_existing_row()`)
+  and `apply_metadata.py` fall back to exact title + album, so a changed link is
+  moved onto the existing row instead of creating a duplicate.
 - **Paths are stored relative** to the project folder (`store_path()` to write,
   `resolve_path()` to read), and always built with `track_relpath()`.
 - **Files are verified, not just checked for existence** (`verify_audio_file()`:
