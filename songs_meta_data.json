@@ -4,6 +4,7 @@
         "artist": "Priya Hemesh",
         "album": "100% Love",
         "year": 2011,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/81s8F+FP5DL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=eIXVLAu60-E"
     },
@@ -12,6 +13,7 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=Pn4ks1THK0g"
     },
@@ -20,6 +22,7 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=sTc0mCdodK4"
     },
@@ -28,6 +31,7 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=NwamgoLtAFQ"
     },
@@ -36,6 +40,7 @@
         "artist": "Nobin Paul",
         "album": "777 Charlie (Telugu)",
         "year": 2023,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/81o-Hy348oL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=Kbe2SQVk1CI"
     },
@@ -44,6 +49,7 @@
         "artist": "Nobin Paul, Sai Veda Vagdevi, Battu Vijay Kumar, Poorna Chary, Nagarjun Sharma, Anirudh Shandilya Maramraju, Saiesh Poi Panandikar, Alexis D'Souza",
         "album": "777 Charlie (Telugu)",
         "year": 2023,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71g6Iv3hO4L._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=2330Hx5X5KA"
     },
@@ -52,6 +58,7 @@
         "artist": "Benny Dayal",
         "album": "7th Sense",
         "year": 2011,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=cCrV53asazc"
     },
@@ -60,6 +67,7 @@
         "artist": "Karthik",
         "album": "7th Sense",
         "year": 2011,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=5C-BSr3U2v4"
     },
@@ -68,6 +76,7 @@
         "artist": "Vijay Prakash",
         "album": "7th Sense",
         "year": 2011,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=XxBe09fqqNQ"
     },
@@ -76,6 +85,7 @@
         "artist": "Naresh Iyer",
         "album": "7th Sense",
         "year": 2011,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=mcaRmabOgXk"
     },
@@ -84,6 +94,7 @@
         "artist": "Govind Vasantha, Chinmayi",
         "album": "96",
         "year": 2018,
+        "language": ["Tamil"],
         "image_url": "https://m.media-amazon.com/images/I/4170lk1xXaL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=MynfiF7YtmM"
     },
@@ -92,6 +103,7 @@
         "artist": "Govind Vasantha",
         "album": "96",
         "year": 2018,
+        "language": ["Tamil"],
         "image_url": "https://m.media-amazon.com/images/I/4170lk1xXaL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=89-XKZEnfxU"
     },
@@ -100,6 +112,7 @@
         "artist": "Sid Sriram",
         "album": "ABCD - American Born Confused Desi",
         "year": 2019,
+        "language": ["Telugu"],
         "image_url": "https://m.media-amazon.com/images/I/71Sy7sjL5DL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=ttaZJt4xjCI"
     },
