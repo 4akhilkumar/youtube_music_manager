@@ -6282,5 +6282,16 @@
             "Hindi",
             "English"
         ]
+    },
+    {
+        "title": "Aeroplane",
+        "artist": "Paal Dabba",
+        "album": "Aeroplane",
+        "year": 2025,
+        "image_url": "https://m.media-amazon.com/images/I/51FhDsTJ5BL._UX716_QL100_.jpg",
+        "youtube_link": "https://music.youtube.com/watch?v=SXWIeMZy2UY",
+        "language": [
+            "Tamil"
+        ]
     }
 ]
