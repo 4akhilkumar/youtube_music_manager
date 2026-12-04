@@ -4,7 +4,9 @@
         "artist": "Priya Hemesh",
         "album": "100% Love",
         "year": 2011,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/81s8F+FP5DL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=eIXVLAu60-E"
     },
@@ -13,7 +15,9 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=Pn4ks1THK0g"
     },
@@ -22,7 +26,9 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=sTc0mCdodK4"
     },
@@ -31,7 +37,9 @@
         "artist": "A. R. Rahman",
         "album": "24 (Telugu)",
         "year": 2016,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71dWn7yXjcL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=NwamgoLtAFQ"
     },
@@ -40,7 +48,9 @@
         "artist": "Nobin Paul",
         "album": "777 Charlie (Telugu)",
         "year": 2023,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/81o-Hy348oL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=Kbe2SQVk1CI"
     },
@@ -49,7 +59,9 @@
         "artist": "Nobin Paul, Sai Veda Vagdevi, Battu Vijay Kumar, Poorna Chary, Nagarjun Sharma, Anirudh Shandilya Maramraju, Saiesh Poi Panandikar, Alexis D'Souza",
         "album": "777 Charlie (Telugu)",
         "year": 2023,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71g6Iv3hO4L._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=2330Hx5X5KA"
     },
@@ -58,7 +70,9 @@
         "artist": "Benny Dayal",
         "album": "7th Sense",
         "year": 2011,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=cCrV53asazc"
     },
@@ -67,7 +81,9 @@
         "artist": "Karthik",
         "album": "7th Sense",
         "year": 2011,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=5C-BSr3U2v4"
     },
@@ -76,7 +92,9 @@
         "artist": "Vijay Prakash",
         "album": "7th Sense",
         "year": 2011,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=XxBe09fqqNQ"
     },
@@ -85,7 +103,9 @@
         "artist": "Naresh Iyer",
         "album": "7th Sense",
         "year": 2011,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71+qB+FhjML._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=mcaRmabOgXk"
     },
@@ -94,7 +114,9 @@
         "artist": "Govind Vasantha, Chinmayi",
         "album": "96",
         "year": 2018,
-        "language": ["Tamil"],
+        "language": [
+            "Tamil"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/4170lk1xXaL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=MynfiF7YtmM"
     },
@@ -103,7 +125,9 @@
         "artist": "Govind Vasantha",
         "album": "96",
         "year": 2018,
-        "language": ["Tamil"],
+        "language": [
+            "Tamil"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/4170lk1xXaL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=89-XKZEnfxU"
     },
@@ -112,7 +136,9 @@
         "artist": "Sid Sriram",
         "album": "ABCD - American Born Confused Desi",
         "year": 2019,
-        "language": ["Telugu"],
+        "language": [
+            "Telugu"
+        ],
         "image_url": "https://m.media-amazon.com/images/I/71Sy7sjL5DL._UX716_QL100_.jpg",
         "youtube_link": "https://music.youtube.com/watch?v=ttaZJt4xjCI"
     },
@@ -122,7 +148,11 @@
         "album": "APT.",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/91WTvZLs6+L._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=DiTd771WumE"
+        "youtube_link": "https://music.youtube.com/watch?v=DiTd771WumE",
+        "language": [
+            "English",
+            "Korean"
+        ]
     },
     {
         "title": "Angu Vaana Konilu",
@@ -130,7 +160,10 @@
         "album": "ARM",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/81gMqt0cqfL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=TPU5qB1cvGc"
+        "youtube_link": "https://music.youtube.com/watch?v=TPU5qB1cvGc",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Kiliye",
@@ -138,7 +171,10 @@
         "album": "ARM",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/71emkG7Jb-L._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=OrWFN1GCH4g"
+        "youtube_link": "https://music.youtube.com/watch?v=OrWFN1GCH4g",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Anasuya Kosam",
@@ -146,7 +182,10 @@
         "album": "A Aa",
         "year": 2016,
         "image_url": "https://m.media-amazon.com/images/I/71IHyT+gtmL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=f2_tqTeQnJg"
+        "youtube_link": "https://music.youtube.com/watch?v=f2_tqTeQnJg",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Yaa Yaa",
@@ -154,7 +193,10 @@
         "album": "A Aa",
         "year": 2016,
         "image_url": "https://m.media-amazon.com/images/I/71IHyT+gtmL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=FOuFk4sOMxg"
+        "youtube_link": "https://music.youtube.com/watch?v=FOuFk4sOMxg",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Kiliye Kiliye",
@@ -162,7 +204,10 @@
         "album": "Aa Raathri",
         "year": 1983,
         "image_url": "https://m.media-amazon.com/images/I/61gk+GM11FL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=kLsSORC6L0Y"
+        "youtube_link": "https://music.youtube.com/watch?v=kLsSORC6L0Y",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Emaindhi Eevela",
@@ -170,7 +215,10 @@
         "album": "Aadavari Matalaku Arthale Verule",
         "year": 2007,
         "image_url": "https://m.media-amazon.com/images/I/81q1EMPGWcL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=8XzaGwn4hIQ"
+        "youtube_link": "https://music.youtube.com/watch?v=8XzaGwn4hIQ",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Naa Manasuki",
@@ -178,7 +226,10 @@
         "album": "Aadavari Matalaku Arthale Verule",
         "year": 2007,
         "image_url": "https://m.media-amazon.com/images/I/81q1EMPGWcL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=iMwSOjM11b0"
+        "youtube_link": "https://music.youtube.com/watch?v=iMwSOjM11b0",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Aakaasam Nee Haddhu Ra",
@@ -186,7 +237,10 @@
         "album": "Aakaasam Nee Haddhu Ra",
         "year": 2020,
         "image_url": "https://m.media-amazon.com/images/I/71BlO3Q2m5L._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=CpBjIOzrYlQ"
+        "youtube_link": "https://music.youtube.com/watch?v=CpBjIOzrYlQ",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Kaatuka Kanule",
@@ -194,7 +248,10 @@
         "album": "Aakaasam Nee Haddhu Ra",
         "year": 2020,
         "image_url": "https://m.media-amazon.com/images/I/51je8RLBVDL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=tWHhloZ7CP8"
+        "youtube_link": "https://music.youtube.com/watch?v=tWHhloZ7CP8",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Nilaavil Ellaame",
@@ -202,7 +259,10 @@
         "album": "Aanandam",
         "year": 2016,
         "image_url": "https://m.media-amazon.com/images/I/71IpC+IsgoL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=4-TWDsnFivQ"
+        "youtube_link": "https://music.youtube.com/watch?v=4-TWDsnFivQ",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Nuvvunte",
@@ -210,7 +270,10 @@
         "album": "Aarya",
         "year": 2004,
         "image_url": "https://m.media-amazon.com/images/I/71XwUDXlARL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=5ZcASZu8VVU"
+        "youtube_link": "https://music.youtube.com/watch?v=5ZcASZu8VVU",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Feel My Love",
@@ -218,7 +281,10 @@
         "album": "Aarya",
         "year": 2004,
         "image_url": "https://m.media-amazon.com/images/I/71XwUDXlARL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=M_VK1zQwgY0"
+        "youtube_link": "https://music.youtube.com/watch?v=M_VK1zQwgY0",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Aa Ante",
@@ -226,7 +292,10 @@
         "album": "Aarya",
         "year": 2004,
         "image_url": "https://m.media-amazon.com/images/I/71XwUDXlARL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=1MfJTyUiN-Y"
+        "youtube_link": "https://music.youtube.com/watch?v=1MfJTyUiN-Y",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Hoyna",
@@ -234,7 +303,10 @@
         "album": "Aata",
         "year": 2007,
         "image_url": "https://m.media-amazon.com/images/I/71+6qGuwzqL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=lGTDkw5QTqw"
+        "youtube_link": "https://music.youtube.com/watch?v=lGTDkw5QTqw",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Illuminati",
@@ -242,7 +314,10 @@
         "album": "Aavesham",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/81EBUOGCVlL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=S1jo8K4kDJc"
+        "youtube_link": "https://music.youtube.com/watch?v=S1jo8K4kDJc",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Odimaga",
@@ -250,7 +325,10 @@
         "album": "Aavesham",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/81EBUOGCVlL._UX716_QL100_.jpg",
-        "youtube_link": "https://www.youtube.com/watch?v=xmVITsClKvw&list=RDxmVITsClKvw&start_radio=1"
+        "youtube_link": "https://www.youtube.com/watch?v=xmVITsClKvw&list=RDxmVITsClKvw&start_radio=1",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Jaada",
@@ -258,7 +336,10 @@
         "album": "Aavesham",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/81EBUOGCVlL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=1CQU5RiEJuM"
+        "youtube_link": "https://music.youtube.com/watch?v=1CQU5RiEJuM",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Yureka",
@@ -266,7 +347,10 @@
         "album": "Abhilasha",
         "year": 1983,
         "image_url": "https://m.media-amazon.com/images/I/71MDMGNOEdL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=0ZaEfR3F2M4"
+        "youtube_link": "https://music.youtube.com/watch?v=0ZaEfR3F2M4",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Urugudhu Urugudhu",
@@ -274,7 +358,10 @@
         "album": "Ace",
         "year": 2025,
         "image_url": "https://m.media-amazon.com/images/I/916O3z3efLL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=-mvNZEtHwIE"
+        "youtube_link": "https://music.youtube.com/watch?v=-mvNZEtHwIE",
+        "language": [
+            "Tamil"
+        ]
     },
     {
         "title": "Chandrakala",
@@ -282,7 +369,10 @@
         "album": "Adhurs",
         "year": 2010,
         "image_url": "https://m.media-amazon.com/images/I/81WX1NQ7ohL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=UqfUDjXJlAY"
+        "youtube_link": "https://music.youtube.com/watch?v=UqfUDjXJlAY",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Ninnukori Varanam",
@@ -290,7 +380,10 @@
         "album": "Agni Natchathiram",
         "year": 1988,
         "image_url": "https://m.media-amazon.com/images/I/71H14A-7mxL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=wx_ED895QkY"
+        "youtube_link": "https://music.youtube.com/watch?v=wx_ED895QkY",
+        "language": [
+            "Tamil"
+        ]
     },
     {
         "title": "Aigiri Nandini",
@@ -298,7 +391,10 @@
         "album": "Aigiri Nandini",
         "year": 2014,
         "image_url": "https://m.media-amazon.com/images/I/61-ucRUDubL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=B5s6zsbJ8ak"
+        "youtube_link": "https://music.youtube.com/watch?v=B5s6zsbJ8ak",
+        "language": [
+            "Sanskrit"
+        ]
     },
     {
         "title": "Ollulleru",
@@ -306,7 +402,10 @@
         "album": "Ajagajantharam",
         "year": 2021,
         "image_url": "https://m.media-amazon.com/images/I/91XI2HjJEgL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=kpRngQgma3o"
+        "youtube_link": "https://music.youtube.com/watch?v=kpRngQgma3o",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Alag Aasmaan",
@@ -314,7 +413,10 @@
         "album": "Alag Aasmaan",
         "year": 2020,
         "image_url": "https://m.media-amazon.com/images/I/71wNAhflFUL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=i1IDh_ZoJgI"
+        "youtube_link": "https://music.youtube.com/watch?v=i1IDh_ZoJgI",
+        "language": [
+            "Hindi"
+        ]
     },
     {
         "title": "Panjara Punch",
@@ -322,7 +424,10 @@
         "album": "Alappuzha Gymkhana",
         "year": 2025,
         "image_url": "https://m.media-amazon.com/images/I/81fdLauhbcL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=pDhMioM4h4c"
+        "youtube_link": "https://music.youtube.com/watch?v=pDhMioM4h4c",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Sai Pallavi's Intro",
@@ -330,7 +435,10 @@
         "album": "Amaran",
         "year": 2024,
         "image_url": "https://m.media-amazon.com/images/I/71qvTAVL+CL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=sPHRoZFnEkU"
+        "youtube_link": "https://music.youtube.com/watch?v=sPHRoZFnEkU",
+        "language": [
+            "Instrumental", "Tamil"
+        ]
     },
     {
         "title": "Neeve Neeve",
@@ -338,7 +446,10 @@
         "album": "Amma Nanna O Tamila Ammai",
         "year": 2003,
         "image_url": "https://m.media-amazon.com/images/I/71C5jnWtajL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=vn5uhA8iqTM"
+        "youtube_link": "https://music.youtube.com/watch?v=vn5uhA8iqTM",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Chennai Chandrama",
@@ -346,7 +457,10 @@
         "album": "Amma Nanna O Tamila Ammai",
         "year": 2003,
         "image_url": "https://m.media-amazon.com/images/I/71C5jnWtajL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=WpSJ-VVJ7cs"
+        "youtube_link": "https://music.youtube.com/watch?v=WpSJ-VVJ7cs",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Lunchkostava",
@@ -354,7 +468,10 @@
         "album": "Amma Nanna O Tamila Ammai",
         "year": 2003,
         "image_url": "https://m.media-amazon.com/images/I/71C5jnWtajL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=YU4nSMpeHyA"
+        "youtube_link": "https://music.youtube.com/watch?v=YU4nSMpeHyA",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Zum Zumare",
@@ -362,7 +479,10 @@
         "album": "Amma Nanna O Tamila Ammai",
         "year": 2003,
         "image_url": "https://m.media-amazon.com/images/I/71C5jnWtajL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=e3rhwyGivSA"
+        "youtube_link": "https://music.youtube.com/watch?v=e3rhwyGivSA",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Kodi Koora",
@@ -370,7 +490,10 @@
         "album": "Andarivaadu",
         "year": 2005,
         "image_url": "https://m.media-amazon.com/images/I/81X7fS9p0-L._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=xdhFepGt3o8"
+        "youtube_link": "https://music.youtube.com/watch?v=xdhFepGt3o8",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Abbo Neeyamma",
@@ -378,7 +501,10 @@
         "album": "Anji",
         "year": 2004,
         "image_url": "https://m.media-amazon.com/images/I/71sX1RJKo+L._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=aX8gm1oWeKw"
+        "youtube_link": "https://music.youtube.com/watch?v=aX8gm1oWeKw",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Manthaara Kaatre",
@@ -386,7 +512,10 @@
         "album": "Anju Sundarikal",
         "year": 2013,
         "image_url": "https://m.media-amazon.com/images/I/81R5p49JfhL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=-uymEa5FYbI"
+        "youtube_link": "https://music.youtube.com/watch?v=-uymEa5FYbI",
+        "language": [
+            "Malayalam"
+        ]
     },
     {
         "title": "Entha Chithram",
@@ -394,7 +523,10 @@
         "album": "Ante Sundaraniki",
         "year": 2022,
         "image_url": "https://m.media-amazon.com/images/I/714Pty-r4NL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=-0YZEpWTYKM"
+        "youtube_link": "https://music.youtube.com/watch?v=-0YZEpWTYKM",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Ante Sundaraniki Promo Song",
@@ -402,7 +534,10 @@
         "album": "Ante Sundaraniki",
         "year": 2022,
         "image_url": "https://m.media-amazon.com/images/I/714Pty-r4NL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=HTj6J3cjLYs"
+        "youtube_link": "https://music.youtube.com/watch?v=HTj6J3cjLYs",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "O Sukumari",
@@ -410,7 +545,10 @@
         "album": "Aparichithudu",
         "year": 2005,
         "image_url": "https://m.media-amazon.com/images/I/71m5crFYNzL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=y7zgUDkJ9wo"
+        "youtube_link": "https://music.youtube.com/watch?v=y7zgUDkJ9wo",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Love Elephantla",
@@ -418,7 +556,10 @@
         "album": "Aparichithudu",
         "year": 2005,
         "image_url": "https://m.media-amazon.com/images/I/71m5crFYNzL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=hlYnscmkJo0"
+        "youtube_link": "https://music.youtube.com/watch?v=hlYnscmkJo0",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Reddy Ikkada Soodu",
@@ -426,7 +567,10 @@
         "album": "Aravinda Sametha Veera Raghava",
         "year": 2018,
         "image_url": "https://m.media-amazon.com/images/I/717P8xD5QZL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=JlJmh6Xj9a4"
+        "youtube_link": "https://music.youtube.com/watch?v=JlJmh6Xj9a4",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Anaganaganaga",
@@ -434,7 +578,10 @@
         "album": "Aravinda Sametha Veera Raghava",
         "year": 2018,
         "image_url": "https://m.media-amazon.com/images/I/717P8xD5QZL._UX716_QL100_.jpg",
-        "youtube_link": "https://music.youtube.com/watch?v=ihb0HaEQ7Dc"
+        "youtube_link": "https://music.youtube.com/watch?v=ihb0HaEQ7Dc",
+        "language": [
+            "Telugu"
+        ]
     },
     {
         "title": "Adaraku",
