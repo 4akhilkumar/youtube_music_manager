@@ -20,6 +20,10 @@ downloads.db.prechange-wal
 downloads.db.prechange-shm
 *.old
 
+# normalize_artists.py: JSON backups and the online lookup cache
+songs_meta_data.json.*.bak
+.artist_lookup_cache.json
+
 # macOS / Python noise
 .DS_Store
 __pycache__/

@@ -1,5 +1,6 @@
 mutagen==1.47.0
 requests==2.33.0
+ytmusicapi==1.12.2
 
 # YouTube changes break stream downloads periodically; a stale pin shows up as
 # "HTTP Error 403: Forbidden" on every download while metadata still resolves.

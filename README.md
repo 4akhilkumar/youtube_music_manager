@@ -48,13 +48,14 @@ venv/bin/python youtube_music_manager.py --repair
 
 ## 2. Which command do I run?
 
-There are **three scripts**. You will almost always use the first two.
+There are **four scripts**. You will almost always use the first two.
 
 | Script | What it does | Downloads audio? |
 |---|---|---|
 | `youtube_music_manager.py` | Adds new songs from the JSON, downloads them, tags them | **Yes** (only songs not already on disk) |
 | `apply_metadata.py` | Pushes your JSON corrections (title, artist, album, year, cover, link) into the files and the database | No |
 | `repair.py` | Fixes the database when files were moved, renamed or restored by hand (same as `youtube_music_manager.py --repair`) | No |
+| `normalize_artists.py` | Unifies artist names written several ways in the JSON (`S.P.Balasubramanyam` → `S. P. Balasubrahmanyam`), asking you about each | No |
 
 **Pick by what you just did:**
 
@@ -62,6 +63,7 @@ There are **three scripts**. You will almost always use the first two.
 |---|---|---|
 | Added new songs to the JSON | `venv/bin/python youtube_music_manager.py` | [4.1](#41-add-new-songs) |
 | Corrected a title / artist / album / year / cover in the JSON | `venv/bin/python apply_metadata.py` then `--apply` | [4.2](#42-correct-metadata-title-artist-album-year-cover) |
+| Want one spelling per artist across the JSON | `venv/bin/python normalize_artists.py`, then `apply_metadata.py --apply` | [5](#normalize_artistspy) |
 | Changed a song's `youtube_link` | `venv/bin/python apply_metadata.py` then `--apply` (or the plain command) | [4.3](#43-change-a-songs-youtube-link) |
 | Want the audio from a new link | requeue + `youtube_music_manager.py` | [4.4](#44-re-download-a-song-from-a-new-link) |
 | Removed a song from your library | small snippet | [4.5](#45-remove-a-song) |
@@ -433,6 +435,39 @@ Messages that start with `!!` mean the song was skipped:
 `venv/bin/python repair.py [--apply] [--fetch-art]` — identical to
 `youtube_music_manager.py --repair …`.
 
+### `normalize_artists.py`
+
+Finds artist names that are probably the same person — different dots or
+spaces (`G.V.Prakash Kumar` / `G. V. Prakash Kumar`), typos (`Shreya Ghosal`),
+short forms (`Chitra` / `K. S. Chithra`) — and asks you which spelling to use.
+It changes only the JSON.
+
+| Command | Effect |
+|---|---|
+| `venv/bin/python normalize_artists.py` | Ask about each group, show every change, write after you type `y` (backs up to `songs_meta_data.json.<date-time>.bak`) |
+| `… --report` | Ask nothing, write nothing: list the groups still to decide |
+| `… --offline` | Do not look names up online |
+| `… --redo` | Ask again about names already decided |
+
+For each group you get numbered choices: the spelling Wikipedia or MusicBrainz
+uses, then each spelling in your file written as `X. Y. Name`. You can also
+type `m` to enter a name yourself, `v` to decide each name separately, `d` to
+keep them as different people, or `s` to skip. Choosing `p` for a name goes
+song by song, showing the album, year and the artists YouTube Music credits on
+that track. Enter picks option 1 only when the names differ just in dots,
+spaces or capitals. `q` stops and goes to the review.
+
+Without asking, it also removes spaces before commas and a name listed twice
+in one song.
+
+Answers are saved straight away in `artist_aliases.json` (tracked in git), so
+stopping halfway loses nothing and later runs fix newly added songs the same
+way. Delete an entry there to be asked again. Online answers are cached in
+`.artist_lookup_cache.json`.
+
+Afterwards, carry the names into the files and the database:
+`venv/bin/python apply_metadata.py --apply`.
+
 ### Song statuses
 
 | Status | Meaning | What happens next run |
@@ -500,6 +535,7 @@ sqlite3 downloads.db "SELECT l.timestamp, l.action, l.details FROM activity_log 
 | `youtube_music_manager.py` | Entry point: JSON → database sync, download (yt-dlp, 2 workers), tagging (mutagen), `--retag` |
 | `apply_metadata.py` | Applies JSON edits to the database and files without downloading |
 | `repair.py` | Reconciles the database with what is on disk; run via `--repair` |
+| `normalize_artists.py` | Unifies artist spellings in the JSON, interactively; answers kept in `artist_aliases.json` |
 | `common.py` | Shared helpers: paths, name sanitising, DB connections, image checks |
 | `songs_meta_data.json` | What should exist (you edit it) |
 | `downloads.db` | What happened (not tracked in git: ~180 MB, mostly cached cover art, over GitHub's 100 MB limit. Back it up yourself; it can be rebuilt with [4.10](#410-rebuild-a-lost-or-broken-database)) |
