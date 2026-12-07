@@ -786,7 +786,7 @@ def print_summary():
 
 # ==== Main Execution ====
 def main():
-    parser = argparse.ArgumentParser(description="Download and tag the tracks listed in songs_meta_data.json.")
+    parser = argparse.ArgumentParser(description="Download and tag the tracks listed in songs_metadata.json.")
     parser.add_argument("--repair", action="store_true",
                         help="Reconcile the database with the files on disk. Reports only unless --apply is given.")
     parser.add_argument("--apply", action="store_true",

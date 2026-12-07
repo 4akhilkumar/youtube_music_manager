@@ -12,7 +12,7 @@ import subprocess
 # ==== Configuration & Paths ====
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SONGS_DIR = os.path.join(BASE_DIR, "Songs")
-JSON_PATH = os.path.join(BASE_DIR, "songs_meta_data.json")
+JSON_PATH = os.path.join(BASE_DIR, "songs_metadata.json")
 DB_PATH = os.path.join(BASE_DIR, "downloads.db")
 
 # Characters that are illegal in a filename on Windows/exFAT/SMB, plus the path

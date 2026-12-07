@@ -166,7 +166,7 @@ def _report(plans, apply_changes, fetch_art):
             print(f"  [{p['old_status']:>10}] -> downloaded   {p['title']} ({p['album']})")
 
     if retags:
-        print("\n-- Metadata re-synced from songs_meta_data.json --")
+        print("\n-- Metadata re-synced from songs_metadata.json --")
         for p in retags:
             for field, value in p["metadata_changes"].items():
                 print(f"  id={p['id']} {field}: -> {value!r}")

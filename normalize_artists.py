@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean up artist names in songs_meta_data.json, asking you about each one.
+Clean up artist names in songs_metadata.json, asking you about each one.
 
 The "artist" field is a comma-separated list of names. Over time the same
 person got written several ways ("S. P. Balasubrahmanyam", "S.P.Balasubramanyam",
@@ -17,7 +17,7 @@ longer name ("Chitra" / "K. S. Chithra"). This script:
   3. Song by song, it shows the title, album, year, language and the artists
      YouTube Music credits on that exact track, so a short name such as
      "Chitra" can be matched to the right person.
-  4. Shows every change and writes songs_meta_data.json only after you
+  4. Shows every change and writes songs_metadata.json only after you
      confirm, backing it up first.
 
 Every answer is saved at once to artist_aliases.json. A later run does not ask
@@ -150,7 +150,7 @@ def load_json(path, default):
 
 
 def save_json(path, data):
-    """Writes atomically, in the same layout as songs_meta_data.json."""
+    """Writes atomically, in the same layout as songs_metadata.json."""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps(data, indent=4, ensure_ascii=False) + "\n")
@@ -655,7 +655,7 @@ def review_and_write(songs, original_artists, args):
         print("\n(--report: nothing written)")
         return
     try:
-        answer = input(f"\nWrite these {len(changes)} change(s) to songs_meta_data.json? [y/N]: ").strip().lower()
+        answer = input(f"\nWrite these {len(changes)} change(s) to songs_metadata.json? [y/N]: ").strip().lower()
     except EOFError:
         answer = ""
     if answer != "y":

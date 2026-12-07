@@ -2,7 +2,7 @@ Songs/
 venv/
 
 # downloads.db is not tracked: it grew past GitHub's 100 MB file limit (~180 MB,
-# mostly cached cover art). It can be rebuilt from songs_meta_data.json and Songs/
+# mostly cached cover art). It can be rebuilt from songs_metadata.json and Songs/
 # (README 4.10). Earlier versions remain in the git history.
 downloads.db
 downloads.db.*.bak
@@ -21,7 +21,7 @@ downloads.db.prechange-shm
 *.old
 
 # normalize_artists.py: JSON backups and the online lookup cache
-songs_meta_data.json.*.bak
+songs_metadata.json.*.bak
 .artist_lookup_cache.json
 
 # macOS / Python noise

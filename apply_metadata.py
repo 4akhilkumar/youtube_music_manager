@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Rewrite the metadata of every downloaded song from songs_meta_data.json.
+Rewrite the metadata of every downloaded song from songs_metadata.json.
 
 For each song in the JSON this:
   * finds its row in downloads.db - by youtube_link, or, when the link was

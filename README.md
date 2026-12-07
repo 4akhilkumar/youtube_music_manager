@@ -1,12 +1,12 @@
 # YouTube Music Manager
 
-Downloads the songs listed in `songs_meta_data.json` from YouTube Music, writes
+Downloads the songs listed in `songs_metadata.json` from YouTube Music, writes
 their metadata (title, artist, album, year, cover art) into each file, and files
 them as `Songs/<Album>/<Title>.m4a`. A SQLite database (`downloads.db`) remembers
 what happened to every song, so every command is safe to run again.
 
 ```
-songs_meta_data.json  ──►  downloads.db  ──►  Songs/<Album>/<Title>.m4a
+songs_metadata.json  ──►  downloads.db  ──►  Songs/<Album>/<Title>.m4a
    (you edit this)          (the scripts       (your music library)
                              keep this)
 ```
@@ -15,7 +15,7 @@ songs_meta_data.json  ──►  downloads.db  ──►  Songs/<Album>/<Title>.
 
 1. [Setup (once)](#1-setup-once)
 2. [Which command do I run?](#2-which-command-do-i-run)
-3. [The song list: `songs_meta_data.json`](#3-the-song-list-songs_meta_datajson)
+3. [The song list: `songs_metadata.json`](#3-the-song-list-songs_metadatajson)
 4. [Scenarios, step by step](#4-scenarios-step-by-step)
 5. [Command reference](#5-command-reference)
 6. [Troubleshooting](#6-troubleshooting)
@@ -77,7 +77,7 @@ There are **four scripts**. You will almost always use the first two.
 
 ---
 
-## 3. The song list: `songs_meta_data.json`
+## 3. The song list: `songs_metadata.json`
 
 A JSON array with one entry per song:
 
@@ -109,7 +109,7 @@ So the song above ends up at `Songs/24 (Telugu)/Manasuke.m4a`.
 
 ### 4.1 Add new songs
 
-1. Append entries to `songs_meta_data.json` (all six fields, see [section 3](#3-the-song-list-songs_meta_datajson)).
+1. Append entries to `songs_metadata.json` (all six fields, see [section 3](#3-the-song-list-songs_metadatajson)).
 2. Run:
 
    ```bash
@@ -141,7 +141,7 @@ Songs already on disk are never downloaded again. Downloads run two at a time.
 
 ### 4.2 Correct metadata (title, artist, album, year, cover)
 
-1. Edit the song(s) in `songs_meta_data.json`. Keep `youtube_link` as it is.
+1. Edit the song(s) in `songs_metadata.json`. Keep `youtube_link` as it is.
 2. Preview:
 
    ```bash
@@ -250,7 +250,7 @@ all of them the same way ([4.11](#411-re-download-songs-you-deleted-from-disk)).
 
 ### 4.5 Remove a song
 
-1. Delete its entry from `songs_meta_data.json`.
+1. Delete its entry from `songs_metadata.json`.
 2. Remove its database row and file (set the link):
 
    ```bash
@@ -444,7 +444,7 @@ It changes only the JSON.
 
 | Command | Effect |
 |---|---|
-| `venv/bin/python normalize_artists.py` | Ask about each group, show every change, write after you type `y` (backs up to `songs_meta_data.json.<date-time>.bak`) |
+| `venv/bin/python normalize_artists.py` | Ask about each group, show every change, write after you type `y` (backs up to `songs_metadata.json.<date-time>.bak`) |
 | `… --report` | Ask nothing, write nothing: list the groups still to decide |
 | `… --offline` | Do not look names up online |
 | `… --redo` | Ask again about names already decided |
@@ -537,7 +537,7 @@ sqlite3 downloads.db "SELECT l.timestamp, l.action, l.details FROM activity_log 
 | `repair.py` | Reconciles the database with what is on disk; run via `--repair` |
 | `normalize_artists.py` | Unifies artist spellings in the JSON, interactively; answers kept in `artist_aliases.json` |
 | `common.py` | Shared helpers: paths, name sanitising, DB connections, image checks |
-| `songs_meta_data.json` | What should exist (you edit it) |
+| `songs_metadata.json` | What should exist (you edit it) |
 | `downloads.db` | What happened (not tracked in git: ~180 MB, mostly cached cover art, over GitHub's 100 MB limit. Back it up yourself; it can be rebuilt with [4.10](#410-rebuild-a-lost-or-broken-database)) |
 | `Songs/`, `venv/` | Your library and the Python environment (git-ignored) |
 
